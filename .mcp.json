@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "tools": ["*"]
+    },
+
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v1/mcp"
+    },
+
+    "wopee": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "wopee-mcp"],
+      "env": {
+        "WOPEE_API_KEY": "${WOPEE_API_KEY:-}",
+        "WOPEE_PROJECT_UUID": "${WOPEE_PROJECT_UUID:-}",
+        "WOPEE_API_URL": "${WOPEE_API_URL:-}"
+      },
+      "tools": ["*"]
+    }
+  }
+}

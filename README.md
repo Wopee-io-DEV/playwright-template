@@ -55,6 +55,16 @@ A visual difference is reported in Commander; it does not fail the Playwright te
 - **Browser switches:** `WOPEE_BROWSER_ARGS` adds Chromium switches, whitespace-separated, to these tests and to the Wopee agent alike, e.g. `--auth-server-allowlist=*.corp.example.com` for an app behind Negotiate (Kerberos/NTLM) SSO. Put it in `.env` for local runs and in `.github/workflows/.env` (or a project variable in Commander) for runs from Commander.
 - **Windows SSO (Kerberos):** if the app's sign-in page answers only `401 Negotiate` (it works on a domain-joined desktop and nowhere else), set `KERBEROS_PRINCIPAL` (`user@REALM`, the AD domain in upper case) and `KERBEROS_PASSWORD` as project variables in Commander — never in this repository. Runs from Commander then get a Kerberos ticket before the browser starts and add the allowlist switch themselves. Different accounts per test: `KERBEROS_ACCOUNTS` (e.g. `US001/TC002=alice; TC005=none; *=bob`) with `KERBEROS_PRINCIPAL_<ALIAS>` / `KERBEROS_PASSWORD_<ALIAS>`; `KERBEROS_SSO=off` turns it off for a suite. Agent runs pick the account per test; a run of this repository's tests signs in once, with the default account. The runner needs network access to the domain's KDCs (TCP 88); ask your Wopee contact to check it first.
 
+## Use with coding agents (MCP)
+
+This repository brings MCP server configurations for Wopee.io (`wopee`), Playwright and Atlassian, so a coding agent can generate and run tests in your project:
+
+- `.mcp.json`: GitHub Copilot in VS Code (the **Copilot** session target), Copilot CLI and Claude Code.
+- `.vscode/mcp.json`: the older **Local** sessions in VS Code. VS Code removes them in February 2027.
+- `.cursor/mcp.json`: Cursor.
+
+None of these files holds the API key, and none should. `wopee` takes `WOPEE_API_KEY` and `WOPEE_PROJECT_UUID` from the environment your editor started with, else from `.env` in this repository (see [Run locally](#run-locally)), else from `~/.config/wopee/credentials.json`, which `npx -y @wopee-io/init` writes. Servers from `.mcp.json` start only in a trusted workspace. In a Copilot chat, check them in **Chat: Open Customizations** › **MCP Servers**. More: [GitHub Copilot](https://docs.wopee.io/guides/wopee-mcp/github-copilot/) in the Wopee.io docs.
+
 ## Add Wopee.io to an existing Playwright project
 
 Follow [Playwright visual testing](https://docs.wopee.io/playwright-visual-testing/) in the Wopee.io docs.
